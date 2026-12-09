@@ -139,13 +139,17 @@ app.use((req, res) => {
   res.status(404).json({ error: 'Not found' });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`\n🚀 Cookie-Free YouTube Watcher is running!`);
-  console.log(`📍 Open your browser and go to: http://localhost:${PORT}`);
-  console.log(`\n✨ Privacy-focused features:`);
-  console.log(`   • No tracking cookies`);
-  console.log(`   • No data collection`);
-  console.log(`   • No persistent storage`);
-  console.log(`\n`);
+// Export for Vercel serverless
+module.exports = app;
+
+// Start server locally
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`\n🚀 Cookie-Free YouTube Watcher is running!`);
+    console.log(`📍 Open your browser and go to: http://localhost:${PORT}`);
+    console.log(`\n✨ Privacy-focused features:`);
+    console.log(`   • No tracking cookies`);
+    console.log(`   • No data collection`);
+    console.log(`   • No persistent storage`);
+    console.log(`\n`);
 });

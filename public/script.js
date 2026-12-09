@@ -14,7 +14,6 @@ const loadingSpinner = document.getElementById('loadingSpinner');
 const videoPlayer = document.getElementById('videoPlayer');
 const thumbnail = document.getElementById('thumbnail');
 const videoTitle = document.getElementById('videoTitle');
-const videoAuthor = document.getElementById('videoAuthor');
 const closeErrorBtn = document.getElementById('closeErrorBtn');
 const errorText = document.getElementById('errorText');
 
@@ -61,7 +60,6 @@ async function loadVideo() {
         // Update video info
         thumbnail.src = data.thumbnail;
         videoTitle.textContent = data.title;
-        videoAuthor.textContent = `By: ${data.author || 'Unknown'}`;
 
         hideLoading();
         videoInfoSection.classList.remove('hidden');

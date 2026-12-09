@@ -152,4 +152,5 @@ if (require.main === module) {
     console.log(`   • No data collection`);
     console.log(`   • No persistent storage`);
     console.log(`\n`);
-});
+  });
+}

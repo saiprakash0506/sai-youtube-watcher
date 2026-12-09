@@ -15,8 +15,6 @@ const videoPlayer = document.getElementById('videoPlayer');
 const thumbnail = document.getElementById('thumbnail');
 const videoTitle = document.getElementById('videoTitle');
 const videoAuthor = document.getElementById('videoAuthor');
-const downloadBtn = document.getElementById('downloadBtn');
-const newVideoBtn = document.getElementById('newVideoBtn');
 const closeErrorBtn = document.getElementById('closeErrorBtn');
 const errorText = document.getElementById('errorText');
 
@@ -28,8 +26,6 @@ loadBtn.addEventListener('click', loadVideo);
 youtubeUrlInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') loadVideo();
 });
-downloadBtn.addEventListener('click', downloadVideo);
-newVideoBtn.addEventListener('click', resetForm);
 closeErrorBtn.addEventListener('click', hideError);
 
 // Load video from URL
@@ -65,7 +61,7 @@ async function loadVideo() {
         // Update video info
         thumbnail.src = data.thumbnail;
         videoTitle.textContent = data.title;
-        videoAuthor.textContent = `By: ${data.author_name || 'Unknown'}`;
+        videoAuthor.textContent = `By: ${data.author || 'Unknown'}`;
 
         hideLoading();
         videoInfoSection.classList.remove('hidden');

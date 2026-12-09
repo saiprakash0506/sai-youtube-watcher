@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai YouTube Watcher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>🎥 Sai YouTube Watcher</h1>
+                <p class="subtitle">Privacy-Focused • Cookie-Free • No Tracking</p>
+            </div>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section class="input-section">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="youtubeUrl" 
+                        placeholder="Paste YouTube link here... (youtube.com/watch?v=... or youtu.be/...)"
+                        class="input-field"
+                    >
+                    <button id="loadBtn" class="btn btn-primary">Load Video</button>
+                </div>
+                <p class="helper-text">Supports: Full links, short links, or video IDs</p>
+            </section>
+
+            <!-- Video Info Section -->
+            <section id="videoInfo" class="video-info hidden">
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img id="thumbnail" src="" alt="Video thumbnail">
+                    </div>
+                    <div class="video-details">
+                        <h2 id="videoTitle">Video Title</h2>
+                        <p id="videoAuthor">Author</p>
+                        <div class="quality-selector">
+                            <label for="qualitySelect">Select Quality:</label>
+                            <select id="qualitySelect" class="quality-dropdown">
+                                <option value="360p">360p - Low (Faster)</option>
+                                <option value="720p">720p - HD</option>
+                                <option value="1080p">1080p - Full HD</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Video Player Section -->
+            <section id="playerSection" class="player-section hidden">
+                <div class="player-container">
+                    <iframe 
+                        id="videoPlayer"
+                        width="100%" 
+                        height="500" 
+                        frameborder="0" 
+                        allowfullscreen
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    ></iframe>
+                </div>
+                <div class="player-controls">
+                    <button id="downloadBtn" class="btn btn-secondary">
+                        📥 Download Video
+                    </button>
+                    <button id="newVideoBtn" class="btn btn-secondary">
+                        ➕ Load Another Video
+                    </button>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section id="errorSection" class="error-section hidden">
+                <div class="error-message">
+                    <span id="errorText">Error</span>
+                    <button id="closeErrorBtn" class="btn-close">&times;</button>
+                </div>
+            </section>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" class="loading-spinner hidden">
+                <div class="spinner"></div>
+                <p>Loading video...</p>
+            </div>
+        </main>
+
+        <!-- Features Section -->
+        <section class="features">
+            <h3>✨ Features</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <span class="feature-icon">🔒</span>
+                    <h4>No Cookies</h4>
+                    <p>No tracking cookies stored</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🚫</span>
+                    <h4>No Ads</h4>
+                    <p>Ad-free viewing experience</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📊</span>
+                    <h4>No Data Collection</h4>
+                    <p>Your privacy is protected</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">⚡</span>
+                    <h4>Fast Loading</h4>
+                    <p>Quick video playback</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">📱</span>
+                    <h4>Responsive</h4>
+                    <p>Works on all devices</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🎬</span>
+                    <h4>Quality Selector</h4>
+                    <p>Choose your preferred quality</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy Notice -->
+        <section class="privacy-notice">
+            <h4>🛡️ Privacy Information</h4>
+            <ul>
+                <li>No cookies are stored on your device</li>
+                <li>No user tracking or analytics</li>
+                <li>Videos are streamed through a privacy-focused proxy</li>
+                <li>Your watch history is not saved</li>
+                <li>No ads or sponsored content</li>
+            </ul>
+        </section>
+
+        <footer>
+            <p>&copy; 2027 Sai YouTube Watcher | Made with ❤️ for privacy</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

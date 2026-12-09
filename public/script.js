@@ -12,8 +12,6 @@ const errorSection = document.getElementById('errorSection');
 const loadingSpinner = document.getElementById('loadingSpinner');
 
 const videoPlayer = document.getElementById('videoPlayer');
-const thumbnail = document.getElementById('thumbnail');
-const videoTitle = document.getElementById('videoTitle');
 const closeErrorBtn = document.getElementById('closeErrorBtn');
 const errorText = document.getElementById('errorText');
 
@@ -57,12 +55,7 @@ async function loadVideo() {
         const data = await response.json();
         currentVideoId = data.videoId;
 
-        // Update video info
-        thumbnail.src = data.thumbnail;
-        videoTitle.textContent = data.title;
-
         hideLoading();
-        videoInfoSection.classList.remove('hidden');
         playVideo();
         scrollToPlayer();
 
@@ -104,7 +97,6 @@ function resetForm() {
     youtubeUrlInput.value = '';
     currentVideoId = null;
     videoPlayer.src = '';
-    videoInfoSection.classList.add('hidden');
     playerSection.classList.add('hidden');
     hideError();
     youtubeUrlInput.focus();

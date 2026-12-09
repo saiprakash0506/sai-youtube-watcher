@@ -15,7 +15,6 @@ const videoPlayer = document.getElementById('videoPlayer');
 const thumbnail = document.getElementById('thumbnail');
 const videoTitle = document.getElementById('videoTitle');
 const videoAuthor = document.getElementById('videoAuthor');
-const qualitySelect = document.getElementById('qualitySelect');
 const downloadBtn = document.getElementById('downloadBtn');
 const newVideoBtn = document.getElementById('newVideoBtn');
 const closeErrorBtn = document.getElementById('closeErrorBtn');
@@ -29,7 +28,6 @@ loadBtn.addEventListener('click', loadVideo);
 youtubeUrlInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') loadVideo();
 });
-qualitySelect.addEventListener('change', playVideo);
 downloadBtn.addEventListener('click', downloadVideo);
 newVideoBtn.addEventListener('click', resetForm);
 closeErrorBtn.addEventListener('click', hideError);
@@ -81,11 +79,9 @@ async function loadVideo() {
     }
 }
 
-// Play video with selected quality
+// Play video
 function playVideo() {
     if (!currentVideoId) return;
-
-    const quality = qualitySelect.value;
     
     // Using youtube-nocookie embed to prevent tracking cookies
     const embedUrl = `https://www.youtube-nocookie.com/embed/${currentVideoId}?autoplay=1`;
